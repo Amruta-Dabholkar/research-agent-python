@@ -56,7 +56,7 @@ def _build_executor(
     return_intermediate_steps: bool = False,
 ) -> AgentExecutor:
     llm = ChatGroq(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         temperature=0,
         model_kwargs={"parallel_tool_calls": False},
     )
