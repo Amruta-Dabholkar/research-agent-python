@@ -88,7 +88,7 @@ python summarize_eval.py  # produces eval_results/eval_results.md
 
 ## ⚙️Tech stack
 
-`Python` · `LangChain` · `Groq API` (`llama-3.1-8b-instant`) · `Streamlit` · `DuckDuckGo Search` · `BeautifulSoup`
+`Python` · `LangChain` · `Groq API` (`openai/gpt-oss-20b`) · `Streamlit` · `DuckDuckGo Search` · `BeautifulSoup`
 
 ---
 
@@ -186,7 +186,7 @@ Being upfront about the rough edges, since that's more useful than pretending th
 
 - **DuckDuckGo search quality** is generally a notch below Google (via SerpAPI) — fewer results for niche queries, occasionally less authoritative sources. Chosen here because it needs no API key or quota, so anyone cloning this repo can run it immediately.
 - **LLM-judge scoring** is a faster substitute for full manual review, not a replacement for it. It's a real check (graded against each run's actual retrieved evidence, not the judge's general knowledge) but should be spot-checked by a human before treating the numbers as final — see `SCORING_GUIDE.md`.
-- **`llama-3.1-8b-instant`** is a small, fast model chosen for cost/latency — a larger model would likely improve the 2/18 incomplete-run rate and factual accuracy scores at the cost of latency.
+- **`openai/gpt-oss-20b`**
 - No caching yet — repeated searches/scrapes within a session re-fetch rather than reuse. On the roadmap.
 
 ## 📅Roadmap
