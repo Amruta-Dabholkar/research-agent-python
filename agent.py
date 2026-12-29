@@ -56,10 +56,12 @@ def _build_executor(
     return_intermediate_steps: bool = False,
 ) -> AgentExecutor:
     llm = ChatGroq(
-        model="openai/gpt-oss-20b",
-        temperature=0,
-        model_kwargs={"parallel_tool_calls": False},
-    )
+    model="openai/gpt-oss-20b",
+    temperature=0,
+    max_retries=6,
+    reasoning_effort="low",
+    model_kwargs={"parallel_tool_calls": False},
+)
     tools = [web_search, scrape_page, calculator]
 
     prompt = ChatPromptTemplate.from_messages(
