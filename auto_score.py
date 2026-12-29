@@ -122,8 +122,7 @@ def main():
         print(f"ERROR: {RESULTS_CSV} not found. Run eval.py first.")
         return
 
-    llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
-
+    llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
     with open(RESULTS_CSV, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
         fieldnames = list(rows[0].keys())
