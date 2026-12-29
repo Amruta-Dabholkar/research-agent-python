@@ -61,7 +61,7 @@ def _build_executor(
         max_retries=6,
         reasoning_effort="low",
         model_kwargs={"parallel_tool_calls": False},
-    )
+        )
     tools = [web_search, scrape_page, calculator]
 
     prompt = ChatPromptTemplate.from_messages(
@@ -83,7 +83,7 @@ def _build_executor(
         verbose=True,
         max_iterations=max_iterations,
         handle_parsing_errors=True,
-        max_execution_time=90,
+        max_execution_time=180,
         callbacks=callbacks,
         return_intermediate_steps=return_intermediate_steps,
     )
