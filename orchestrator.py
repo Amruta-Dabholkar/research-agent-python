@@ -42,8 +42,8 @@ from agent import build_subtask_agent
 # Config
 # ---------------------------------------------------------------------
 
-PLANNER_MODEL = "llama-3.1-8b-instant"
-SYNTHESIS_MODEL = "llama-3.1-8b-instant"
+PLANNER_MODEL = "openai/gpt-oss-20b"
+SYNTHESIS_MODEL = "openai/gpt-oss-20b"
 
 MAX_SUBQUESTIONS = 4
 URL_RE = re.compile(r"https?://[^\s\)\]\"'>]+")
