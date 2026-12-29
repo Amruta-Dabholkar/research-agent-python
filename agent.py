@@ -18,7 +18,7 @@ Two agent "modes" are built here:
 import os
 from dotenv import load_dotenv
 
-load_dotenv(override=True)  # move this up, before importing tools (or anything that reads env vars at import time)
+load_dotenv(override=True)  # must run before importing anything that reads env vars
 
 from langchain_groq import ChatGroq
 from langchain_classic.agents import create_tool_calling_agent, AgentExecutor
@@ -55,13 +55,13 @@ def _build_executor(
     max_iterations: int = 10,
     return_intermediate_steps: bool = False,
 ) -> AgentExecutor:
-        llm = ChatGroq(
+    llm = ChatGroq(
         model="openai/gpt-oss-20b",
         temperature=0,
         max_retries=6,
         reasoning_effort="low",
         model_kwargs={"parallel_tool_calls": False},
-        )
+    )
     tools = [web_search, scrape_page, calculator]
 
     prompt = ChatPromptTemplate.from_messages(
